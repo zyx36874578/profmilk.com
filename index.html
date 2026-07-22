@@ -2,172 +2,248 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name · Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ProfMilk · Portfolio</title>
   <style>
-    /* ===== Reset & Base ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
     :root {
       --bg: #0a0a0b;
       --surface: #141416;
-      --border: #1f1f23;
+      --card: #1a1a1e;
+      --border: #232327;
       --text: #e4e4e7;
       --text-muted: #71717a;
       --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --radius: 12px;
-      --max-w: 720px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --font-mono: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
+      --accent-glow: rgba(99,102,241,.15);
+      --radius: 16px;
+      --font: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      --font-mono: "SF Mono","Fira Code",monospace;
     }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior:smooth; }
     body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family:var(--font); background:var(--bg); color:var(--text);
+      line-height:1.6; -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
     }
-    a { color: var(--accent); text-decoration: none; transition: color .2s; }
-    a:hover { color: var(--accent-hover); }
-    img { max-width: 100%; display: block; }
-    ::selection { background: var(--accent); color: #fff; }
+    ::selection { background:var(--accent); color:#fff; }
 
     /* ===== Nav ===== */
     nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(10,10,11,.8);
-      border-bottom: 1px solid var(--border);
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      background:rgba(10,10,11,.72); border-bottom:1px solid var(--border);
     }
     .nav-inner {
-      max-width: var(--max-w); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; height: 56px;
+      max-width:800px; margin:0 auto; padding:0 20px;
+      display:flex; align-items:center; justify-content:space-between; height:56px;
     }
-    .nav-logo { font-weight: 600; font-size: 15px; letter-spacing: -.3px; }
-    .nav-links { display: flex; gap: 24px; align-items: center; }
-    .nav-links a { font-size: 13px; color: var(--text-muted); transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-logo { font-weight:700; font-size:15px; letter-spacing:-.3px; }
+    .nav-right { display:flex; align-items:center; gap:12px; }
     .lang-toggle {
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); padding: 4px 12px; border-radius: 6px;
-      cursor: pointer; font-size: 12px; font-family: var(--font);
-      transition: all .2s;
+      background:var(--surface); border:1px solid var(--border);
+      color:var(--text); padding:4px 12px; border-radius:6px;
+      cursor:pointer; font-size:12px; font-family:var(--font);
+      transition:all .2s;
     }
-    .lang-toggle:hover { border-color: var(--accent); }
-
-    /* ===== Sections ===== */
-    section { padding: 100px 24px 80px; }
-    .section-inner {
-      max-width: var(--max-w); margin: 0 auto;
-    }
-    .section-tag {
-      font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-    }
-    h2 {
-      font-size: 28px; font-weight: 600; letter-spacing: -.5px;
-      margin-bottom: 32px;
-    }
+    .lang-toggle:hover { border-color:var(--accent); }
 
     /* ===== Hero ===== */
-    #hero { padding-top: 140px; }
-    .hero-sub {
-      font-size: 14px; color: var(--accent); font-weight: 500;
-      margin-bottom: 16px;
+    #hero {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:120px 24px 80px;
+      position:relative; overflow:hidden;
     }
+    #hero::before {
+      content:''; position:absolute; top:50%; left:50%;
+      width:600px; height:600px; transform:translate(-50%,-50%);
+      background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-content { position:relative; z-index:1; }
+    .hero-greeting { font-size:14px; color:var(--accent); font-weight:500; margin-bottom:12px; letter-spacing:.5px; }
     .hero-title {
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 700; letter-spacing: -1.5px;
-      line-height: 1.15; margin-bottom: 20px;
+      font-size:clamp(40px,7vw,64px); font-weight:800;
+      letter-spacing:-1.5px; line-height:1.1; margin-bottom:16px;
+      background:linear-gradient(135deg,var(--text) 0%,#a1a1aa 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
     }
-    .hero-desc {
-      font-size: 16px; color: var(--text-muted);
-      max-width: 560px; line-height: 1.7;
+    .hero-sub {
+      font-size:clamp(18px,3vw,24px); color:var(--text-muted);
+      font-weight:400; margin-bottom:32px;
     }
-    .hero-links {
-      display: flex; gap: 16px; flex-wrap: wrap;
-      margin-top: 32px;
-    }
-    .hero-links a {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 20px; border-radius: 8px;
-      font-size: 13px; font-weight: 500;
-      border: 1px solid var(--border); color: var(--text);
-      transition: all .2s;
-    }
-    .hero-links a:hover {
-      border-color: var(--accent); background: rgba(99,102,241,.08);
-    }
-    .hero-links .primary {
-      background: var(--accent); border-color: var(--accent); color: #fff;
-    }
-    .hero-links .primary:hover { background: var(--accent-hover); }
 
-    /* ===== About ===== */
-    .about-text { font-size: 15px; color: var(--text-muted); max-width: 600px; }
-    .about-text p + p { margin-top: 16px; }
+    /* ===== Rotating Tags ===== */
+    .tag-rotator {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      font-size:14px; color:var(--text-muted); margin-bottom:40px; min-height:28px;
+    }
+    .tag-rotator .highlight {
+      color:var(--accent); font-weight:600;
+      background:var(--accent-glow); padding:4px 14px; border-radius:999px;
+      transition:all .4s ease;
+    }
 
-    /* ===== Works ===== */
-    .works-grid { display: grid; gap: 20px; }
-    .work-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
-      transition: all .2s; cursor: default;
+    /* ===== Category Tabs ===== */
+    .tabs-wrapper {
+      max-width:800px; margin:0 auto; padding:0 20px;
     }
-    .work-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .work-title {
-      font-size: 16px; font-weight: 600; margin-bottom: 6px;
+    .tabs {
+      display:flex; gap:4px; background:var(--surface);
+      border:1px solid var(--border); border-radius:14px; padding:4px;
+      margin-bottom:48px; overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
     }
-    .work-desc {
-      font-size: 13px; color: var(--text-muted); line-height: 1.6;
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab-btn {
+      flex:1; min-width:100px; padding:10px 16px; border:none; border-radius:10px;
+      background:transparent; color:var(--text-muted); cursor:pointer;
+      font-size:13px; font-weight:600; font-family:var(--font);
+      transition:all .3s ease; white-space:nowrap;
     }
-    .work-tags {
-      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px;
+    .tab-btn:hover { color:var(--text); }
+    .tab-btn.active {
+      background:var(--accent); color:#fff; box-shadow:0 0 20px rgba(99,102,241,.3);
     }
-    .work-tags span {
-      font-size: 11px; padding: 2px 10px;
-      border-radius: 999px; background: rgba(99,102,241,.1);
-      color: var(--accent); font-weight: 500;
+    .tab-emoji { margin-right:6px; }
+
+    /* ===== Slide Container ===== */
+    .slide-container {
+      position:relative; overflow:hidden;
+      max-width:800px; margin:0 auto; padding:0 20px;
+    }
+    .slide-track {
+      display:flex; transition:transform .5s cubic-bezier(.22,1,.36,1);
+    }
+    .slide {
+      min-width:100%; padding-right:20px; box-sizing:border-box;
+    }
+    .slide-inner {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:32px;
+      min-height:400px;
+    }
+
+    /* ===== Section Header ===== */
+    .section-title {
+      font-size:20px; font-weight:700; margin-bottom:4px;
+    }
+    .section-desc {
+      font-size:13px; color:var(--text-muted); margin-bottom:24px;
+    }
+
+    /* ===== Personal: Bio ===== */
+    .bio-card {
+      display:flex; gap:20px; align-items:flex-start;
+      margin-bottom:24px; flex-wrap:wrap;
+    }
+    .bio-avatar {
+      width:80px; height:80px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),#a78bfa);
+      display:flex; align-items:center; justify-content:center;
+      font-size:32px; flex-shrink:0;
+    }
+    .bio-text { flex:1; min-width:200px; }
+    .bio-text p { font-size:14px; color:var(--text-muted); line-height:1.7; }
+    .bio-text p + p { margin-top:12px; }
+    .info-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:10px; margin-top:20px;
+    }
+    .info-item {
+      background:var(--card); border-radius:10px; padding:14px 16px;
+      border:1px solid var(--border);
+    }
+    .info-item .label { font-size:11px; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.5px; }
+    .info-item .value { font-size:14px; font-weight:600; }
+
+    /* ===== Personal: Skills ===== */
+    .skills { margin-top:20px; }
+    .skills h4 { font-size:13px; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .skill-tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .skill-tags span {
+      font-size:12px; padding:4px 14px; border-radius:999px;
+      background:var(--card); border:1px solid var(--border); color:var(--text);
+      font-weight:500;
+    }
+
+    /* ===== Travel ===== */
+    .travel-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+    }
+    .travel-card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:12px; overflow:hidden; transition:all .3s;
+    }
+    .travel-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .travel-img {
+      height:140px; background:var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:40px;
+    }
+    .travel-info { padding:16px; }
+    .travel-info h4 { font-size:14px; font-weight:600; margin-bottom:4px; }
+    .travel-info p { font-size:12px; color:var(--text-muted); }
+    .travel-info .date { font-size:11px; color:var(--accent); margin-top:8px; font-weight:500; }
+
+    /* ===== Toys ===== */
+    .toys-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:14px;
+    }
+    .toy-card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:12px; padding:20px; text-align:center;
+      transition:all .3s; cursor:default;
+    }
+    .toy-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .toy-icon { font-size:36px; margin-bottom:10px; }
+    .toy-card h4 { font-size:14px; font-weight:600; margin-bottom:6px; }
+    .toy-card p { font-size:12px; color:var(--text-muted); line-height:1.5; }
+    .toy-card .toy-tags { margin-top:10px; display:flex; gap:4px; flex-wrap:wrap; justify-content:center; }
+    .toy-card .toy-tags span {
+      font-size:10px; padding:2px 10px; border-radius:999px;
+      background:var(--accent-glow); color:var(--accent); font-weight:500;
     }
 
     /* ===== Contact ===== */
-    .contact-links {
-      display: flex; gap: 12px; flex-wrap: wrap;
+    .contact-bar {
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;
     }
-    .contact-links a {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 20px; border-radius: 8px;
-      font-size: 13px; border: 1px solid var(--border); color: var(--text);
-      transition: all .2s;
+    .contact-bar a {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:8px 18px; border-radius:8px;
+      font-size:13px; border:1px solid var(--border); color:var(--text);
+      transition:all .2s; text-decoration:none;
     }
-    .contact-links a:hover {
-      border-color: var(--accent); background: rgba(99,102,241,.08);
+    .contact-bar a:hover { border-color:var(--accent); background:var(--accent-glow); }
+
+    /* ===== Dot Indicators ===== */
+    .dots {
+      display:flex; gap:8px; justify-content:center; margin-top:24px;
     }
+    .dot {
+      width:8px; height:8px; border-radius:50%; background:var(--border);
+      cursor:pointer; transition:all .3s; border:none; padding:0;
+    }
+    .dot.active { background:var(--accent); width:24px; border-radius:4px; }
 
     /* ===== Footer ===== */
     footer {
-      text-align: center; padding: 40px 24px;
-      font-size: 13px; color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      text-align:center; padding:32px 24px 24px;
+      font-size:13px; color:var(--text-muted);
     }
 
-    /* ===== Animations ===== */
-    .fade-in {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
 
     /* ===== Responsive ===== */
-    @media (max-width: 600px) {
-      section { padding: 72px 16px 56px; }
-      .nav-links a { font-size: 12px; }
-      .nav-links { gap: 14px; }
-      .works-grid { gap: 14px; }
+    @media (max-width:600px) {
+      .slide-inner { padding:20px; }
+      .bio-avatar { width:56px; height:56px; font-size:24px; }
+      .travel-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -176,190 +252,302 @@
   <!-- Nav -->
   <nav>
     <div class="nav-inner">
-      <div class="nav-logo" data-i18n="nav.brand">Your Name</div>
-      <div class="nav-links">
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#works" data-i18n="nav.works">Works</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-        <button class="lang-toggle" id="langToggle">EN</button>
+      <div class="nav-logo">ProfMilk</div>
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggle">中</button>
       </div>
     </div>
   </nav>
 
   <!-- Hero -->
   <section id="hero">
-    <div class="section-inner fade-in">
-      <div class="hero-sub" data-i18n="hero.greeting">👋 Hello, I'm</div>
-      <h1 class="hero-title">Your Name</h1>
-      <p class="hero-desc" data-i18n="hero.desc">
-        A brief tagline about what you do — designer, developer, creator. 
-        Make it concise and impactful.
-      </p>
-      <div class="hero-links">
-        <a href="#works" class="primary" data-i18n="hero.cta">View My Work</a>
-        <a href="#contact" data-i18n="hero.contact">Get in Touch</a>
+    <div class="hero-content">
+      <div class="hero-greeting" data-i18n="hero.greet">👋 Hi, I'm</div>
+      <h1 class="hero-title">ProfMilk</h1>
+      <div class="hero-sub" data-i18n="hero.sub">Make things, explore places, have fun</div>
+      <div class="tag-rotator">
+        <span data-i18n="rotator.label">currently into</span>
+        <span class="highlight" id="rotatingTag">✦ coding</span>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about">
-    <div class="section-inner fade-in">
-      <div class="section-tag" data-i18n="about.tag">About</div>
-      <h2 data-i18n="about.title">About Me</h2>
-      <div class="about-text">
-        <p data-i18n="about.p1">
-          I'm a [your role] based in [your location], passionate about building 
-          things that make a difference. With experience in [field] and [field],
-          I focus on creating clean, functional, and meaningful work.
-        </p>
-        <p data-i18n="about.p2">
-          When I'm not working, you'll find me [hobby] or exploring [interest].
-          I believe in [personal philosophy / motto].
-        </p>
-      </div>
+  <!-- Tabs -->
+  <div class="tabs-wrapper">
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-slide="0">
+        <span class="tab-emoji">🧑</span><span data-i18n="tab.personal">个人</span>
+      </button>
+      <button class="tab-btn" data-slide="1">
+        <span class="tab-emoji">✈️</span><span data-i18n="tab.travel">旅游</span>
+      </button>
+      <button class="tab-btn" data-slide="2">
+        <span class="tab-emoji">🎮</span><span data-i18n="tab.toys">小玩具</span>
+      </button>
     </div>
-  </section>
+  </div>
 
-  <!-- Works -->
-  <section id="works">
-    <div class="section-inner fade-in">
-      <div class="section-tag" data-i18n="works.tag">Portfolio</div>
-      <h2 data-i18n="works.title">Selected Works</h2>
-      <div class="works-grid">
+  <!-- Slides -->
+  <div class="slide-container">
+    <div class="slide-track" id="slideTrack">
 
-        <div class="work-card">
-          <div class="work-title" data-i18n="works.1.title">Project Alpha</div>
-          <div class="work-desc" data-i18n="works.1.desc">
-            A short description of the project, what problem it solves, and your role.
+      <!-- Slide 0: Personal -->
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="section-title" data-i18n="personal.title">About Me</div>
+          <div class="section-desc" data-i18n="personal.desc">Who I am and what I do</div>
+
+          <div class="bio-card">
+            <div class="bio-avatar">🦐</div>
+            <div class="bio-text">
+              <p data-i18n="personal.bio1">
+                A curious mind who loves building things — from code to cameras, 
+                from data to design. I believe the best tools are simple, beautiful, 
+                and just work.
+              </p>
+              <p data-i18n="personal.bio2">
+                Currently diving into AI agents, full-stack development, 
+                and whatever shiny new tech catches my eye.
+              </p>
+            </div>
           </div>
-          <div class="work-tags">
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>Tailwind</span>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="label" data-i18n="personal.role_label">Role</div>
+              <div class="value" data-i18n="personal.role_val">Developer</div>
+            </div>
+            <div class="info-item">
+              <div class="label" data-i18n="personal.loc_label">Location</div>
+              <div class="value" data-i18n="personal.loc_val">Shanghai</div>
+            </div>
+            <div class="info-item">
+              <div class="label" data-i18n="personal.lang_label">Languages</div>
+              <div class="value" data-i18n="personal.lang_val">中文 / EN</div>
+            </div>
+          </div>
+
+          <div class="skills">
+            <h4 data-i18n="personal.skills">Skills</h4>
+            <div class="skill-tags">
+              <span>TypeScript</span>
+              <span>React</span>
+              <span>Python</span>
+              <span>Node.js</span>
+              <span>SQL</span>
+              <span>Docker</span>
+              <span>Swift</span>
+              <span>AI / LLM</span>
+            </div>
+          </div>
+
+          <div class="contact-bar">
+            <a href="mailto:hello@profmilk.com">📧 Email</a>
+            <a href="https://github.com/profmilk" target="_blank">🐙 GitHub</a>
+            <a href="#" target="_blank">🐦 Twitter</a>
           </div>
         </div>
+      </div>
 
-        <div class="work-card">
-          <div class="work-title" data-i18n="works.2.title">Project Beta</div>
-          <div class="work-desc" data-i18n="works.2.desc">
-            Another project worth highlighting. Keep descriptions concise.
-          </div>
-          <div class="work-tags">
-            <span>Python</span>
-            <span>FastAPI</span>
-            <span>PostgreSQL</span>
+      <!-- Slide 1: Travel -->
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="section-title" data-i18n="travel.title">Travel</div>
+          <div class="section-desc" data-i18n="travel.desc">Places I've been, stories I've collected</div>
+
+          <div class="travel-grid">
+            <div class="travel-card">
+              <div class="travel-img">🏔️</div>
+              <div class="travel-info">
+                <h4 data-i18n="travel.1.title">Mountain Escape</h4>
+                <p data-i18n="travel.1.desc">Hiking through the misty peaks — a weekend that felt like a week.</p>
+                <div class="date">2025 · Huangshan</div>
+              </div>
+            </div>
+            <div class="travel-card">
+              <div class="travel-img">🌊</div>
+              <div class="travel-info">
+                <h4 data-i18n="travel.2.title">Coastal Road Trip</h4>
+                <p data-i18n="travel.2.desc">Driving along the coastline, stopping at every small town.</p>
+                <div class="date">2024 · 沿海公路</div>
+              </div>
+            </div>
+            <div class="travel-card">
+              <div class="travel-img">🏯</div>
+              <div class="travel-info">
+                <h4 data-i18n="travel.3.title">City Wander</h4>
+                <p data-i18n="travel.3.desc">Getting lost in narrow alleys and finding the best street food.</p>
+                <div class="date">2024 · Kyoto</div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="work-card">
-          <div class="work-title" data-i18n="works.3.title">Project Gamma</div>
-          <div class="work-desc" data-i18n="works.3.desc">
-            One more featured project. Show variety in your work.
-          </div>
-          <div class="work-tags">
-            <span>Swift</span>
-            <span>UIKit</span>
-            <span>Firebase</span>
+      <!-- Slide 2: Toys -->
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="section-title" data-i18n="toys.title">Playground</div>
+          <div class="section-desc" data-i18n="toys.desc">Fun side projects and experiments</div>
+
+          <div class="toys-grid">
+            <div class="toy-card">
+              <div class="toy-icon">🎨</div>
+              <h4 data-i18n="toys.1.title">Pixel Painter</h4>
+              <p data-i18n="toys.1.desc">A tiny drawing app that runs in your browser. No saves, no stress.</p>
+              <div class="toy-tags"><span>Canvas</span><span>JS</span></div>
+            </div>
+            <div class="toy-card">
+              <div class="toy-icon">🎵</div>
+              <h4 data-i18n="toys.2.title">Looper</h4>
+              <p data-i18n="toys.2.desc">Generate infinite ambient soundscapes with a single click.</p>
+              <div class="toy-tags"><span>Tone.js</span><span>Web Audio</span></div>
+            </div>
+            <div class="toy-card">
+              <div class="toy-icon">🤖</div>
+              <h4 data-i18n="toys.3.title">Chat Critter</h4>
+              <p data-i18n="toys.3.desc">An AI pet with attitude. Feed it prompts, watch it evolve.</p>
+              <div class="toy-tags"><span>AI</span><span>LLM</span></div>
+            </div>
+            <div class="toy-card">
+              <div class="toy-icon">📸</div>
+              <h4 data-i18n="toys.4.title">Photo Clock</h4>
+              <p data-i18n="toys.4.desc">A screensaver that shows your photo library as a living clock.</p>
+              <div class="toy-tags"><span>Swift</span><span>Metal</span></div>
+            </div>
           </div>
         </div>
-
       </div>
-    </div>
-  </section>
 
-  <!-- Contact -->
-  <section id="contact">
-    <div class="section-inner fade-in">
-      <div class="section-tag" data-i18n="contact.tag">Contact</div>
-      <h2 data-i18n="contact.title">Get in Touch</h2>
-      <div class="contact-links">
-        <a href="mailto:your@email.com" data-i18n="contact.email">📧 Email</a>
-        <a href="https://github.com/yourhandle" target="_blank">🐙 GitHub</a>
-        <a href="https://linkedin.com/in/yourname" target="_blank">💼 LinkedIn</a>
-        <a href="https://twitter.com/yourhandle" target="_blank">🐦 Twitter</a>
-      </div>
     </div>
-  </section>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots" id="dots">
+    <button class="dot active" data-slide="0"></button>
+    <button class="dot" data-slide="1"></button>
+    <button class="dot" data-slide="2"></button>
+  </div>
 
   <footer>
-    <span data-i18n="footer.copyright">© 2026 Your Name. All rights reserved.</span>
+    <span data-i18n="footer.text">© 2026 ProfMilk · Built with 🦐</span>
   </footer>
 
   <script>
-    // ===== i18n Dictionary =====
+    // ===== Slider =====
+    let currentSlide = 0;
+    const track = document.getElementById('slideTrack');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      tabs.forEach((t,i) => t.classList.toggle('active', i===idx));
+      dots.forEach((d,i) => d.classList.toggle('active', i===idx));
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => goToSlide(parseInt(btn.dataset.slide)));
+    });
+    dots.forEach(d => {
+      d.addEventListener('click', () => goToSlide(parseInt(d.dataset.slide)));
+    });
+
+    // Keyboard / wheel
+    document.addEventListener('keydown', e => {
+      if (e.key==='ArrowRight') goToSlide(Math.min(currentSlide+1, tabs.length-1));
+      if (e.key==='ArrowLeft') goToSlide(Math.max(currentSlide-1, 0));
+    });
+
+    // Touch swipe
+    let touchX = 0;
+    document.querySelector('.slide-container').addEventListener('touchstart', e => {
+      touchX = e.changedTouches[0].screenX;
+    });
+    document.querySelector('.slide-container').addEventListener('touchend', e => {
+      const diff = touchX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) goToSlide(Math.min(currentSlide+1, tabs.length-1));
+        else goToSlide(Math.max(currentSlide-1, 0));
+      }
+    });
+
+    // ===== Rotating Tags =====
+    const tags = ['✦ coding', '✦ photography', '✦ coffee', '✦ travel', '✦ building'];
+    let tagIdx = 0;
+    const tagEl = document.getElementById('rotatingTag');
+    setInterval(() => {
+      tagIdx = (tagIdx + 1) % tags.length;
+      tagEl.style.opacity = 0;
+      setTimeout(() => {
+        tagEl.textContent = tags[tagIdx];
+        tagEl.style.opacity = 1;
+      }, 200);
+    }, 2500);
+
+    // ===== i18n =====
     const LANG = {
       zh: {
-        'nav.brand': '你的名字',
-        'nav.about': '关于',
-        'nav.works': '作品',
-        'nav.contact': '联系',
-        'hero.greeting': '👋 你好，我是',
-        'hero.desc': '一段简短的个人介绍 —— 设计师、开发者、创作者。简洁有力。',
-        'hero.cta': '查看作品',
-        'hero.contact': '联系我',
-        'about.tag': '关于',
-        'about.title': '关于我',
-        'about.p1': '我是一名 [你的职位]，现居 [你的城市]，热衷于构建有意义的产品。在 [领域] 和 [领域] 拥有丰富的经验，专注于创造简洁、实用、有影响力的作品。',
-        'about.p2': '不工作的时候，我喜欢 [爱好] 或者探索 [兴趣方向]。座右铭是：[个人信条]。',
-        'works.tag': '作品集',
-        'works.title': '精选作品',
-        'works.1.title': '项目 Alpha',
-        'works.1.desc': '项目的简短介绍，解决的问题，以及你扮演的角色。',
-        'works.2.title': '项目 Beta',
-        'works.2.desc': '另一个值得展示的项目。描述保持简洁明了。',
-        'works.3.title': '项目 Gamma',
-        'works.3.desc': '再来一个精选项目。展示你的多元化能力。',
-        'contact.tag': '联系',
-        'contact.title': '联系我',
-        'contact.email': '📧 邮箱',
-        'footer.copyright': '© 2026 你的名字。保留所有权利。',
+        'hero.greet': '👋 你好，我是',
+        'hero.sub': '做点东西，去些地方，找点乐子',
+        'rotator.label': '最近在玩',
+        'tab.personal': '个人',
+        'tab.travel': '旅游',
+        'tab.toys': '小玩具',
+        'personal.title': '关于我',
+        'personal.desc': '我是谁，我在做什么',
+        'personal.bio1': '一个对 building things 充满好奇的人 —— 从代码到相机，从数据到设计。相信最好的工具应该是简单、美观、好用的。',
+        'personal.bio2': '最近在折腾 AI agent、全栈开发，以及各种闪亮的新玩具。',
+        'personal.role_label': '角色',
+        'personal.role_val': '开发者',
+        'personal.loc_label': '地点',
+        'personal.loc_val': '上海',
+        'personal.lang_label': '语言',
+        'personal.lang_val': '中文 / EN',
+        'personal.skills': '技能',
+        'travel.title': '旅行',
+        'travel.desc': '去过的地方，收集的故事',
+        'travel.1.title': '山间小逃',
+        'travel.1.desc': '在云雾缭绕的山峰徒步——一个周末像过了一周。',
+        'travel.2.title': '海岸自驾',
+        'travel.2.desc': '沿着海岸线开车，每个小镇都停下来看看。',
+        'travel.3.title': '城市漫游',
+        'travel.3.desc': '在小巷里迷路，找到最好吃的路边摊。',
+        'toys.title': '小玩具',
+        'toys.desc': '好玩的 side project 和小实验',
+        'toys.1.title': '像素画板',
+        'toys.1.desc': '一个在浏览器里跑的迷你画图工具。不保存，不焦虑。',
+        'toys.2.title': '无限循环器',
+        'toys.2.desc': '一键生成无限氛围音景。适合发呆和写代码。',
+        'toys.3.title': '聊天小兽',
+        'toys.3.desc': '一只有脾气 AI 宠物。喂它 prompt，看它进化。',
+        'toys.4.title': '照片时钟',
+        'toys.4.desc': '把你的照片库变成会动的时钟屏保。',
+        'footer.text': '© 2026 ProfMilk · Built with 🦐',
       }
     };
 
     let currentLang = 'en';
-
-    function applyLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.getElementById('langToggle').textContent = lang === 'zh' ? '中' : 'EN';
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      document.getElementById('langToggle').textContent = currentLang === 'zh' ? '中' : 'EN';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (lang === 'zh' && LANG.zh[key]) {
+        if (currentLang === 'zh' && LANG.zh[key]) {
           el.textContent = LANG.zh[key];
-        } else {
-          // Fall back to English (the HTML content)
-          // Only reset if we're switching to EN
-          if (lang === 'en') {
-            // We need the original English text — store it on first load
-            if (!el.dataset.i18nEn) el.dataset.i18nEn = el.textContent;
-            el.textContent = el.dataset.i18nEn;
-          }
+        } else if (currentLang === 'en') {
+          if (!el.dataset.i18nEn) el.dataset.i18nEn = el.textContent;
+          el.textContent = el.dataset.i18nEn;
         }
       });
-    }
+    });
 
-    // Store original English text
+    // Store English originals
     document.querySelectorAll('[data-i18n]').forEach(el => {
       el.dataset.i18nEn = el.textContent;
     });
-
-    document.getElementById('langToggle').addEventListener('click', () => {
-      applyLang(currentLang === 'en' ? 'zh' : 'en');
-    });
-
-    // ===== Scroll Animations =====
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-    // Show hero immediately
-    document.querySelector('#hero .fade-in').classList.add('visible');
   </script>
 </body>
 </html>
