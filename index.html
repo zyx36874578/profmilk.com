@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name · Portfolio</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0b;
+      --surface: #141416;
+      --border: #1f1f23;
+      --text: #e4e4e7;
+      --text-muted: #71717a;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --radius: 12px;
+      --max-w: 720px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-hover); }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* ===== Nav ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10,10,11,.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 56px;
+    }
+    .nav-logo { font-weight: 600; font-size: 15px; letter-spacing: -.3px; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-toggle {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 4px 12px; border-radius: 6px;
+      cursor: pointer; font-size: 12px; font-family: var(--font);
+      transition: all .2s;
+    }
+    .lang-toggle:hover { border-color: var(--accent); }
+
+    /* ===== Sections ===== */
+    section { padding: 100px 24px 80px; }
+    .section-inner {
+      max-width: var(--max-w); margin: 0 auto;
+    }
+    .section-tag {
+      font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 28px; font-weight: 600; letter-spacing: -.5px;
+      margin-bottom: 32px;
+    }
+
+    /* ===== Hero ===== */
+    #hero { padding-top: 140px; }
+    .hero-sub {
+      font-size: 14px; color: var(--accent); font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700; letter-spacing: -1.5px;
+      line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-desc {
+      font-size: 16px; color: var(--text-muted);
+      max-width: 560px; line-height: 1.7;
+    }
+    .hero-links {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .hero-links a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 20px; border-radius: 8px;
+      font-size: 13px; font-weight: 500;
+      border: 1px solid var(--border); color: var(--text);
+      transition: all .2s;
+    }
+    .hero-links a:hover {
+      border-color: var(--accent); background: rgba(99,102,241,.08);
+    }
+    .hero-links .primary {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+    .hero-links .primary:hover { background: var(--accent-hover); }
+
+    /* ===== About ===== */
+    .about-text { font-size: 15px; color: var(--text-muted); max-width: 600px; }
+    .about-text p + p { margin-top: 16px; }
+
+    /* ===== Works ===== */
+    .works-grid { display: grid; gap: 20px; }
+    .work-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: all .2s; cursor: default;
+    }
+    .work-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .work-title {
+      font-size: 16px; font-weight: 600; margin-bottom: 6px;
+    }
+    .work-desc {
+      font-size: 13px; color: var(--text-muted); line-height: 1.6;
+    }
+    .work-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .work-tags span {
+      font-size: 11px; padding: 2px 10px;
+      border-radius: 999px; background: rgba(99,102,241,.1);
+      color: var(--accent); font-weight: 500;
+    }
+
+    /* ===== Contact ===== */
+    .contact-links {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .contact-links a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 20px; border-radius: 8px;
+      font-size: 13px; border: 1px solid var(--border); color: var(--text);
+      transition: all .2s;
+    }
+    .contact-links a:hover {
+      border-color: var(--accent); background: rgba(99,102,241,.08);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center; padding: 40px 24px;
+      font-size: 13px; color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Animations ===== */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      section { padding: 72px 16px 56px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links { gap: 14px; }
+      .works-grid { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo" data-i18n="nav.brand">Your Name</div>
+      <div class="nav-links">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#works" data-i18n="nav.works">Works</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <button class="lang-toggle" id="langToggle">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="section-inner fade-in">
+      <div class="hero-sub" data-i18n="hero.greeting">👋 Hello, I'm</div>
+      <h1 class="hero-title">Your Name</h1>
+      <p class="hero-desc" data-i18n="hero.desc">
+        A brief tagline about what you do — designer, developer, creator. 
+        Make it concise and impactful.
+      </p>
+      <div class="hero-links">
+        <a href="#works" class="primary" data-i18n="hero.cta">View My Work</a>
+        <a href="#contact" data-i18n="hero.contact">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-inner fade-in">
+      <div class="section-tag" data-i18n="about.tag">About</div>
+      <h2 data-i18n="about.title">About Me</h2>
+      <div class="about-text">
+        <p data-i18n="about.p1">
+          I'm a [your role] based in [your location], passionate about building 
+          things that make a difference. With experience in [field] and [field],
+          I focus on creating clean, functional, and meaningful work.
+        </p>
+        <p data-i18n="about.p2">
+          When I'm not working, you'll find me [hobby] or exploring [interest].
+          I believe in [personal philosophy / motto].
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works">
+    <div class="section-inner fade-in">
+      <div class="section-tag" data-i18n="works.tag">Portfolio</div>
+      <h2 data-i18n="works.title">Selected Works</h2>
+      <div class="works-grid">
+
+        <div class="work-card">
+          <div class="work-title" data-i18n="works.1.title">Project Alpha</div>
+          <div class="work-desc" data-i18n="works.1.desc">
+            A short description of the project, what problem it solves, and your role.
+          </div>
+          <div class="work-tags">
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>Tailwind</span>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-title" data-i18n="works.2.title">Project Beta</div>
+          <div class="work-desc" data-i18n="works.2.desc">
+            Another project worth highlighting. Keep descriptions concise.
+          </div>
+          <div class="work-tags">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-title" data-i18n="works.3.title">Project Gamma</div>
+          <div class="work-desc" data-i18n="works.3.desc">
+            One more featured project. Show variety in your work.
+          </div>
+          <div class="work-tags">
+            <span>Swift</span>
+            <span>UIKit</span>
+            <span>Firebase</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-inner fade-in">
+      <div class="section-tag" data-i18n="contact.tag">Contact</div>
+      <h2 data-i18n="contact.title">Get in Touch</h2>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" data-i18n="contact.email">📧 Email</a>
+        <a href="https://github.com/yourhandle" target="_blank">🐙 GitHub</a>
+        <a href="https://linkedin.com/in/yourname" target="_blank">💼 LinkedIn</a>
+        <a href="https://twitter.com/yourhandle" target="_blank">🐦 Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footer.copyright">© 2026 Your Name. All rights reserved.</span>
+  </footer>
+
+  <script>
+    // ===== i18n Dictionary =====
+    const LANG = {
+      zh: {
+        'nav.brand': '你的名字',
+        'nav.about': '关于',
+        'nav.works': '作品',
+        'nav.contact': '联系',
+        'hero.greeting': '👋 你好，我是',
+        'hero.desc': '一段简短的个人介绍 —— 设计师、开发者、创作者。简洁有力。',
+        'hero.cta': '查看作品',
+        'hero.contact': '联系我',
+        'about.tag': '关于',
+        'about.title': '关于我',
+        'about.p1': '我是一名 [你的职位]，现居 [你的城市]，热衷于构建有意义的产品。在 [领域] 和 [领域] 拥有丰富的经验，专注于创造简洁、实用、有影响力的作品。',
+        'about.p2': '不工作的时候，我喜欢 [爱好] 或者探索 [兴趣方向]。座右铭是：[个人信条]。',
+        'works.tag': '作品集',
+        'works.title': '精选作品',
+        'works.1.title': '项目 Alpha',
+        'works.1.desc': '项目的简短介绍，解决的问题，以及你扮演的角色。',
+        'works.2.title': '项目 Beta',
+        'works.2.desc': '另一个值得展示的项目。描述保持简洁明了。',
+        'works.3.title': '项目 Gamma',
+        'works.3.desc': '再来一个精选项目。展示你的多元化能力。',
+        'contact.tag': '联系',
+        'contact.title': '联系我',
+        'contact.email': '📧 邮箱',
+        'footer.copyright': '© 2026 你的名字。保留所有权利。',
+      }
+    };
+
+    let currentLang = 'en';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('langToggle').textContent = lang === 'zh' ? '中' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (lang === 'zh' && LANG.zh[key]) {
+          el.textContent = LANG.zh[key];
+        } else {
+          // Fall back to English (the HTML content)
+          // Only reset if we're switching to EN
+          if (lang === 'en') {
+            // We need the original English text — store it on first load
+            if (!el.dataset.i18nEn) el.dataset.i18nEn = el.textContent;
+            el.textContent = el.dataset.i18nEn;
+          }
+        }
+      });
+    }
+
+    // Store original English text
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.dataset.i18nEn = el.textContent;
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLang(currentLang === 'en' ? 'zh' : 'en');
+    });
+
+    // ===== Scroll Animations =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    // Show hero immediately
+    document.querySelector('#hero .fade-in').classList.add('visible');
+  </script>
+</body>
+</html>
